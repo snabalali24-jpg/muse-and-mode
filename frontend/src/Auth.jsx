@@ -19,7 +19,8 @@ export default function Auth({ onLogin }) {
       <h1>{isNew ? 'Create account' : 'Log in'}</h1>
       {isNew && <label>Name<input name="name" required value={form.name} onChange={change} /></label>}
       <label>Email<input name="email" type="email" required value={form.email} onChange={change} /></label>
-      <label>Password<input name="password" type="password" required minLength="6" value={form.password} onChange={change} /></label>
+      <label>Password<input name="password" type="password" required minLength={isNew ? 8 : 1} maxLength="128" pattern={isNew ? '(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}' : undefined} title="8+ characters with a capital letter, a small letter and a number" value={form.password} onChange={change} /></label>
+      {isNew && <small>8+ characters, with A-Z, a-z and a number.</small>}
       <Message msg={msg} />
       <button>{isNew ? 'Register' : 'Log in'}</button>
       <button type="button" className="plain" onClick={() => { setIsNew(!isNew); setMsg({}); }}>

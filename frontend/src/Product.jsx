@@ -65,7 +65,7 @@ export default function Product({ user }) {
       <div className="grid">
         {related.map((p) => (
           <Link className="card" key={p._id} to={'/product/' + p._id}>
-            <img src={p.image} alt={p.title} />
+            <img loading="lazy" decoding="async" width="600" height="800" src={p.image} alt={p.title} />
             <h3>{p.title}</h3>
             <p>{money(p.price)}</p>
           </Link>

@@ -1,0 +1,16 @@
+img { max-width: 100%; }
+.line span, .card, .pd > * { min-width: 0; overflow-wrap: anywhere; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.collection { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.burger { display: none; }
+.site { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding: 30px 5% 90px; background: #010736; color: #fcf1d0; }
+.site a { color: inherit; }
+.site small { flex-basis: 100%; text-align: center; }
+@media (max-width: 700px) {
+  header .burger { display: block; }
+  header nav { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; }
+  header nav.open { display: flex; }
+  .pd { grid-template-columns: minmax(0, 1fr); }
+  .bar progress { width: 140px; }
+  input, select, textarea { max-width: 100%; }
+}

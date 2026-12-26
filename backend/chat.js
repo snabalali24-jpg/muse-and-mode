@@ -17,7 +17,7 @@ Never invent prices, discounts, delivery dates or return policies. If you do not
 Never ask for passwords or card details.`;
 
 let recent = [];
-router.post('/', async (req, res) => {
+router.post('/', require('./security').limit('chat', 30), async (req, res) => {
   if (!process.env.GEMINI_API_KEY) throw fail(503, 'Brownie has no API key yet (check backend .env)');
   const history = (Array.isArray(req.body?.messages) ? req.body.messages : [])
     .slice(-8)

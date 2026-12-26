@@ -28,8 +28,9 @@ const Order = model('Order', new Schema({
   transactionId: { type: String, default: '' },
   paymentStatus: { type: String, enum: ['Unpaid', 'Paid'], default: 'Unpaid' },
   address: { type: String, required: true },
+  idempotencyKey: String,
   status: { type: String, enum: ['Pending', 'Shipped', 'Delivered', 'Cancelled'], default: 'Pending' },
-}, { timestamps: true }));
+}, { timestamps: true }).index({ user: 1, idempotencyKey: 1 }, { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } }));
 const reviewSchema = new Schema({
   product: ref('Product'),
   user: ref('User'),

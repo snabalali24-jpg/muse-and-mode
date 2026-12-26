@@ -12,7 +12,8 @@ const connect = () => {
 };
 
 const app = express();
-app.use(express.json());
+app.use(require('../backend/security').logger);
+app.use(express.json({ limit: '20kb' }));
 app.use(async (req, res, next) => { await connect(); next(); });
 app.use('/api/chat', require('../backend/chat'));
 app.use('/api', require('../backend/routes'));

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, money } from './api';
 import Message from './Message';
 
@@ -7,6 +7,7 @@ export default function Cart() {
   const [orders, setOrders] = useState([]);
   const [address, setAddress] = useState('');
   const [msg, setMsg] = useState({});
+  const key = useRef(crypto.randomUUID()); // same key on a retry, so no double order
   const [payment, setPayment] = useState('COD');
   const [transactionId, setTransactionId] = useState('');
   const showError = (e) => setMsg({ text: e.message, error: true });
@@ -18,7 +19,8 @@ export default function Cart() {
   async function order(e) {
     e.preventDefault();
     try {
-      await api('/orders', 'POST', { address, payment, transactionId });
+      await api('/orders', 'POST', { address, payment, transactionId }, { 'Idempotency-Key': key.current });
+      key.current = crypto.randomUUID();
       setTransactionId('');
       setMsg({ text: 'Order placed' });
       setAddress('');

@@ -2,13 +2,12 @@ require('dotenv').config();
 const path = require('path');
 const fs = require('fs');
 const express = require('express');
-const cors = require('cors');
 const mongoose = require('mongoose');
 const { errorHandler } = require('./middleware');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(require('./security').logger);
+app.use(express.json({ limit: '20kb' }));
 app.use('/api/chat', require('./chat'));
 app.use('/api', require('./routes'));
 

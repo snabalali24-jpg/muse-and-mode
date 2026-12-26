@@ -22,6 +22,10 @@ export default function Home({ user }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [msg, setMsg] = useState({});
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [more, setMore] = useState(false);
+  useEffect(() => { const t = setTimeout(() => { setQuery(search); setPage(1); }, 350); return () => clearTimeout(t); }, [search]);
   const go = useNavigate();
   const showError = (e) => setMsg({ text: e.message, error: true });
 
@@ -30,12 +34,17 @@ export default function Home({ user }) {
     api('/products').then(setAll).catch(showError);
   }, []);
   useEffect(() => {
-    const group = groups[category];
-    const single = group ? (group.length === 1 ? group[0] : '') : category;
-    api('/products?' + new URLSearchParams({ search, category: single }))
-      .then((list) => setProducts(group ? list.filter((p) => group.includes(p.category)) : list))
+    let current = true;
+    const single = groups[category]?.[0] || category;
+    api('/products?' + new URLSearchParams({ search: query, category: single, page, limit: 12 }))
+      .then((list) => {
+        if (!current) return;
+        setProducts((old) => (page === 1 ? list : [...old, ...list]));
+        setMore(list.length === 12);
+      })
       .catch(showError);
-  }, [search, category]);
+    return () => { current = false; };
+  }, [query, category, page]);
 
   const pictureFor = (name) => all.find((p) => p.image && groups[name].includes(p.category))?.image;
   const shop = () => document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
@@ -67,8 +76,8 @@ export default function Home({ user }) {
       <h2 className="heading">Shop by category</h2>
       <div className="ed-cats">
         {Object.keys(groups).map((name) => (
-          <button key={name} className="ed-cat" onClick={() => { setCategory(name); shop(); }}>
-            {pictureFor(name) && <img src={pictureFor(name)} alt="" />}
+          <button key={name} className="ed-cat" onClick={() => { setCategory(name); setPage(1); shop(); }}>
+            {pictureFor(name) && <img loading="lazy" decoding="async" width="600" height="800" src={pictureFor(name)} alt="" />}
             <span>{name}</span>
           </button>
         ))}
@@ -80,7 +89,7 @@ export default function Home({ user }) {
         <h2 className="heading">Shop all</h2>
         <div className="row">
           <input aria-label="Search" placeholder="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} />
-          <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <select aria-label="Category" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}>
             <option value="">All categories</option>
             {[...new Set([...Object.keys(groups), ...categories.filter((c) => !Object.values(groups).flat().includes(c))])]
               .map((c) => <option key={c}>{c}</option>)}
@@ -88,6 +97,7 @@ export default function Home({ user }) {
         </div>
         <Message msg={msg} />
         <div className="grid">{products.map((p) => <ProductCard key={p._id} product={p} onAdd={add} />)}</div>
+        {more && <p><button onClick={() => setPage(page + 1)}>Load more</button></p>}
         {!products.length && <p>No items found.</p>}
       </section>
     </>

@@ -3,7 +3,7 @@ const { isValidObjectId } = require('mongoose');
 const fail = (status, message) => Object.assign(new Error(message), { status });
 function auth(req, res, next) {
   try {
-    req.user = jwt.verify((req.headers.authorization || '').split(' ')[1], process.env.JWT_SECRET);
+    req.user = jwt.verify(/(?:^|; )token=([^;]+)/.exec(req.headers.cookie || '')?.[1], process.env.JWT_SECRET);
     next();
   } catch {
     next(fail(401, 'Please log in'));

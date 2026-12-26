@@ -34,7 +34,7 @@ export default function Carousel({ items, onAdd }) {
       <div className="track" ref={track}>
         {items.map((p) => (
           <article className="slide" key={p._id}>
-            <Link to={'/product/' + p._id}><img src={p.image} alt={p.title} /></Link>
+            <Link to={'/product/' + p._id}><img loading="lazy" decoding="async" width="600" height="800" src={p.image} alt={p.title} /></Link>
             <h3>{p.title}</h3>
             <p>{money(p.price)}</p>
             <button disabled={!p.stock} onClick={() => onAdd(p)}>{p.stock ? 'Choose size' : 'Out of stock'}</button>
