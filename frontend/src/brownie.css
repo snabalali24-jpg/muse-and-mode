@@ -1,0 +1,15 @@
+.brownie { position: fixed; right: 20px; bottom: 20px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: .9rem; }
+.b-open { background: #fcf1d0; color: #010736; border: 2px solid #010736; font-weight: 700; box-shadow: 0 8px 24px #0006; }
+.b-open:hover { background: #fff; }
+.b-panel { width: min(350px, calc(100vw - 40px)); display: flex; flex-direction: column; overflow: hidden; background: #fffaf0; color: #010736; border: 1px solid #22396f; border-radius: 18px; box-shadow: 0 18px 50px #0007; }
+.b-head { padding: 12px 16px; background: #010736; color: #fcf1d0; font-weight: 700; }
+.b-head small { display: block; font-weight: 400; opacity: .7; }
+.b-body { height: min(300px, 40vh); overflow-y: auto; padding: 10px 12px; }
+.b-body p { max-width: 85%; margin: 6px 0; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
+.b-body .bot { background: #fcf1d0; }
+.b-body .me { margin-left: auto; background: #22396f; color: #fff; }
+.b-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
+.b-quick button { padding: 4px 10px; font-size: .75rem; background: transparent; color: #22396f; }
+.b-quick button:hover { color: #fff; }
+.b-panel form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #ece0bd; }
+.b-panel input { flex: 1; min-width: 0; }
