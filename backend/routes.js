@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User, Product, Cart, Order, Review } = require('./models');
 const { hash, verify } = require('@node-rs/argon2');
-const { limit, clean, strong } = require('./security');
+const { limit, clean, strong, p95 } = require('./security');
 const { fail, auth, admin, validId } = require('./middleware');
 router.param('id', validId);
 
@@ -35,6 +35,8 @@ router.post('/auth/logout', (req, res) => {
   res.setHeader('Set-Cookie', cookie('', 0));
   res.json({ message: 'Logged out' });
 });
+
+router.get('/metrics', auth, admin, async (req, res) => res.json(await p95()));
 
 // products: everyone can view and search, only admin can change
 router.get('/products', async (req, res) => {

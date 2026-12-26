@@ -10,6 +10,8 @@ export default function Admin() {
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
   const [msg, setMsg] = useState({});
+  const [speed, setSpeed] = useState(null);
+  useEffect(() => { api('/metrics').then(setSpeed).catch(() => {}); }, []);
   const load = () => Promise.all([api('/products'), api('/orders')])
     .then(([p, o]) => { setProducts(p); setOrders(o); })
     .catch((e) => setMsg({ text: e.message, error: true }));
@@ -32,6 +34,7 @@ export default function Admin() {
   return (
     <section>
       <h1>Admin dashboard</h1>
+      {speed && <p>Server speed: p95 {speed.p95} ms (last {speed.requests} requests)</p>}
       <Message msg={msg} />
       <form className="box" onSubmit={save}>
         <h2>{editId ? 'Edit item' : 'Add item'}</h2>

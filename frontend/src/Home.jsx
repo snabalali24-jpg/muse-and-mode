@@ -68,7 +68,7 @@ export default function Home({ user }) {
           <button className="ed-cta" onClick={shop}>EXPLORE COLLECTION</button>
         </div>
         <div className="ed-photo">
-          {all.length > 0 && <img src="/images/model.jpg" alt="Model wearing the new season" onError={useFallback} />}
+          {all.length > 0 && <img src="/images/model.webp" alt="Model wearing the new season" onError={useFallback} />}
         </div>
         <span className="ed-muse" aria-hidden="true">MUSE</span>
       </section>
